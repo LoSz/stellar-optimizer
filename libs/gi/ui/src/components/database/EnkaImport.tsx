@@ -1,5 +1,6 @@
 import { giCtaSx } from '@genshin-optimizer/gi/theme'
 import CloudDownloadOutlinedIcon from '@mui/icons-material/CloudDownloadOutlined'
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined'
 import type { ButtonProps } from '@mui/material'
 import { Button } from '@mui/material'
 import { useState } from 'react'
@@ -29,6 +30,32 @@ export function EnkaImportButton({
         {label ?? t('enka.button', 'Import from Enka')}
       </Button>
       {open && <EnkaImportDialog onClose={() => setOpen(false)} />}
+    </>
+  )
+}
+
+/**
+ * Import from HoYoLAB: every character in the Battle Chronicle (each with the weapon and
+ * artifacts it wears), from the file the HoYoLAB export script saves.
+ */
+export function HoyolabImportButton({
+  label,
+  ...props
+}: Omit<ButtonProps, 'onClick'> & { label?: string }) {
+  const { t } = useTranslation('ui')
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <Button
+        startIcon={<MenuBookOutlinedIcon />}
+        {...props}
+        onClick={() => setOpen(true)}
+      >
+        {label ?? t('hoyolab.button', 'Import from HoYoLAB')}
+      </Button>
+      {open && (
+        <EnkaImportDialog source="hoyolab" onClose={() => setOpen(false)} />
+      )}
     </>
   )
 }

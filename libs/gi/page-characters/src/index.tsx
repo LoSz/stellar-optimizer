@@ -42,6 +42,7 @@ import {
   characterSortMap,
   ElementToggle,
   EnkaImportButton,
+  HoyolabImportButton,
   useCharSelectionCallback,
   WeaponToggle,
 } from '@genshin-optimizer/gi/ui'
@@ -227,6 +228,7 @@ export default function PageCharacter() {
         actions={
           <>
             <EnkaImportButton variant="outlined" color="inherit" />
+            <HoyolabImportButton variant="outlined" color="inherit" />
             <Button
               sx={giCtaSx}
               startIcon={<AddIcon />}
@@ -309,6 +311,7 @@ export default function PageCharacter() {
           actions={
             <>
               <EnkaImportButton />
+              <HoyolabImportButton variant="outlined" color="inherit" />
               <Button
                 variant="outlined"
                 color="inherit"

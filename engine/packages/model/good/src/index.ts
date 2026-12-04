@@ -29,5 +29,11 @@ export {
   enkaFightStats,
   enkaToGood,
 } from './enka/enkaToGood'
+export type {
+  HoyolabExport,
+  HoyolabImport,
+} from './hoyolab/hoyolabToGood'
+// HoYoLAB Battle Chronicle character details as GOOD imports
+export { hoyolabToGood, isHoyolabData } from './hoyolab/hoyolabToGood'
 // GOOD format (specific to this package)
 export type { IGOOD } from './schemas/good-format'
