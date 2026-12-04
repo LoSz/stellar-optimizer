@@ -104,6 +104,11 @@
     "testEngine": ["model/good"],
     "external": []
   },
+  "optimizers/account": {
+    "engine": ["data/consts", "sim"],
+    "external": [],
+    "testExternal": ["vitest"]
+  },
   "optimizers/character": {
     "alias": "@genshin-optimizer/gi/solver",
     "engine": ["calc/wr", "common/util", "data/consts", "model/db"],
