@@ -32,6 +32,7 @@ import {
   TEAM_LINK_PARAM,
   TEAM_LINK_PATH,
   TeamCard,
+  teamLinkFromSources,
   teamLinkFromText,
 } from '@genshin-optimizer/gi/ui'
 import AddIcon from '@mui/icons-material/Add'
@@ -105,8 +106,8 @@ export default function PageTeams() {
     }
   }, [location.state, onShowImport, setData])
   const importData = () => {
-    // a team link (from another site), or its JSON: opened on the import page
-    const linked = teamLinkFromText(data)
+    // a team link (from another site), its JSON, or a known site's own data: opened on the import page
+    const linked = teamLinkFromText(data) ?? teamLinkFromSources(data)
     if (linked) {
       onHideImport()
       navigate(
