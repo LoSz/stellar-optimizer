@@ -14,11 +14,10 @@ import {
 } from '@genshin-optimizer/gi/db-ui'
 import type {
   EnkaImport,
-  EnkaShowcase,
   ICharacter,
   IWeapon,
 } from '@genshin-optimizer/gi/good'
-import { enkaToGood } from '@genshin-optimizer/gi/good'
+import { enkaToGood, hoyolabToGood } from '@genshin-optimizer/gi/good'
 import { getCharEle, getCharStat } from '@genshin-optimizer/gi/stats'
 import { ElementIcon } from '@genshin-optimizer/gi/svgicons'
 import { giCtaSx, giTokens } from '@genshin-optimizer/gi/theme'
@@ -37,23 +36,16 @@ import {
   DialogTitle,
   FormControlLabel,
   IconButton,
-  Link,
   Switch,
-  TextField,
   Typography,
   useMediaQuery,
   useTheme,
 } from '@mui/material'
 import type { FormEvent } from 'react'
 import { useContext, useMemo, useState } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
-import { Link as RouterLink, useNavigate } from 'react-router-dom'
-import {
-  enkaErrorMessage,
-  fetchEnkaShowcase,
-  iconAsset,
-  readEnkaUid,
-} from '../../util'
+import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
+import { fetchEnkaShowcase, iconAsset, readEnkaUid } from '../../util'
 import { CharacterName } from '../character/Trans'
 import {
   darkChip,
@@ -64,16 +56,30 @@ import {
   tileRadius,
   WeaponThumb,
 } from '../team/itemTile'
+import { UidForm } from './EnkaUidForm'
+import { HoyolabForm, readHoyolabFile } from './HoyolabForm'
 
+/** Where the characters come from: an Enka.Network showcase, or a HoYoLAB Battle Chronicle export file */
+export type ImportSource = 'enka' | 'hoyolab'
+type Profile = { uid?: string; nickname?: string; level?: number }
+type ImportData = Pick<EnkaImport, 'good' | 'characters' | 'gender'> & {
+  skipped: { item: 'character' | 'weapon' | 'artifact' }[]
+}
 type Stage =
   | { step: 'form'; error?: string }
   | { step: 'loading' }
-  | { step: 'preview'; showcase: EnkaShowcase; data: EnkaImport }
-  | { step: 'importing'; showcase: EnkaShowcase; data: EnkaImport }
+  | { step: 'preview'; profile: Profile; data: ImportData }
+  | { step: 'importing'; profile: Profile; data: ImportData }
   | { step: 'done'; result: ImportResult }
 type Status = 'new' | 'update' | 'same'
 
-export default function EnkaImportDialog({ onClose }: { onClose: () => void }) {
+export default function EnkaImportDialog({
+  onClose,
+  source = 'enka',
+}: {
+  onClose: () => void
+  source?: ImportSource
+}) {
   const { t } = useTranslation('ui')
   const theme = useTheme()
   const phone = useMediaQuery(theme.breakpoints.down('sm'))
@@ -101,10 +107,34 @@ export default function EnkaImportDialog({ onClose }: { onClose: () => void }) {
         return
       }
       setSelected(new Set(data.characters))
-      setStage({ step: 'preview', showcase, data })
+      setStage({
+        step: 'preview',
+        profile: {
+          uid: showcase.uid,
+          nickname: showcase.playerInfo?.nickname,
+          level: showcase.playerInfo?.level,
+        },
+        data,
+      })
     } catch {
       setStage({ step: 'form', error: 'upstream_fail' })
     }
+  }
+
+  const readHoyolab = (text: string) => {
+    const read = readHoyolabFile(text)
+    if ('error' in read) {
+      setStage({ step: 'form', error: read.error })
+      return
+    }
+    const data = hoyolabToGood(read.json)
+    if (!data.characters.length) {
+      setStage({ step: 'form', error: 'unknown' })
+      return
+    }
+    setSelected(new Set(data.characters))
+    const { uid, nickname, level } = data
+    setStage({ step: 'preview', profile: { uid, nickname, level }, data })
   }
 
   const runImport = () => {
@@ -162,13 +192,20 @@ export default function EnkaImportDialog({ onClose }: { onClose: () => void }) {
       >
         <Box sx={{ flexGrow: 1, minWidth: 0 }}>
           <Typography component="span" variant="h6" sx={{ fontWeight: 650 }}>
-            {t('enka.title', 'Import from Enka.Network')}
+            {source === 'hoyolab'
+              ? t('hoyolab.title', 'Import from HoYoLAB')
+              : t('enka.title', 'Import from Enka.Network')}
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25 }}>
-            {t(
-              'enka.subtitle',
-              'Your in-game Character Showcase: level, constellation and talents, with the weapon and artifacts each character wears.'
-            )}
+            {source === 'hoyolab'
+              ? t(
+                  'hoyolab.subtitle',
+                  'Every character in your Battle Chronicle: level, constellation and talents, with the weapon and artifacts each one wears.'
+                )
+              : t(
+                  'enka.subtitle',
+                  'Your in-game Character Showcase: level, constellation and talents, with the weapon and artifacts each character wears.'
+                )}
           </Typography>
         </Box>
         <IconButton
@@ -181,18 +218,23 @@ export default function EnkaImportDialog({ onClose }: { onClose: () => void }) {
         </IconButton>
       </DialogTitle>
       <DialogContent dividers sx={{ display: 'grid', gap: 2 }}>
-        {(stage.step === 'form' || stage.step === 'loading') && (
-          <UidForm
-            uid={uid}
-            setUid={setUid}
-            loading={stage.step === 'loading'}
-            error={stage.step === 'form' ? stage.error : undefined}
-            onSubmit={fetchShowcase}
-          />
+        {stage.step === 'form' && source === 'hoyolab' && (
+          <HoyolabForm error={stage.error} onRead={readHoyolab} />
         )}
+        {(stage.step === 'form' || stage.step === 'loading') &&
+          source === 'enka' && (
+            <UidForm
+              uid={uid}
+              setUid={setUid}
+              loading={stage.step === 'loading'}
+              error={stage.step === 'form' ? stage.error : undefined}
+              onSubmit={fetchShowcase}
+            />
+          )}
         {preview && (
           <Preview
-            showcase={preview.showcase}
+            source={source}
+            profile={preview.profile}
             data={preview.data}
             selected={selected}
             setSelected={setSelected}
@@ -258,106 +300,9 @@ export default function EnkaImportDialog({ onClose }: { onClose: () => void }) {
   )
 }
 
-function UidForm({
-  uid,
-  setUid,
-  loading,
-  error,
-  onSubmit,
-}: {
-  uid: string
-  setUid: (uid: string) => void
-  loading: boolean
-  error?: string
-  onSubmit: (e: FormEvent) => void
-}) {
-  const { t } = useTranslation('ui')
-  return (
-    <>
-      <Box
-        component="form"
-        onSubmit={onSubmit}
-        sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}
-      >
-        <TextField
-          autoFocus
-          label={t('enka.uid', 'UID')}
-          value={uid}
-          onChange={(e) => setUid(e.target.value.replace(/\D/g, ''))}
-          inputProps={{ inputMode: 'numeric', maxLength: 10 }}
-          disabled={loading}
-          size="small"
-          sx={{ flexGrow: 1, maxWidth: 260 }}
-        />
-        <Button
-          type="submit"
-          sx={{ ...giCtaSx, height: 40 }}
-          disabled={loading || !uid}
-          startIcon={
-            loading ? <CircularProgress size={16} color="inherit" /> : undefined
-          }
-        >
-          {loading ? t('enka.fetching', 'Fetching…') : t('enka.fetch', 'Fetch')}
-        </Button>
-      </Box>
-      {error && (
-        <Alert severity="warning" sx={{ alignItems: 'center' }}>
-          {enkaErrorMessage(t, error)}
-        </Alert>
-      )}
-      <Box
-        component="ol"
-        sx={{
-          m: 0,
-          pl: 2.5,
-          display: 'grid',
-          gap: 0.5,
-          color: 'text.secondary',
-          fontSize: '0.875rem',
-        }}
-      >
-        <li>
-          {t(
-            'enka.howto.open',
-            'In the game, open the Paimon menu, then your profile, then Edit Profile.'
-          )}
-        </li>
-        <li>
-          {t(
-            'enka.howto.showcase',
-            'Put the characters you want in the Character Showcase, and turn on Show Character Details.'
-          )}
-        </li>
-        <li>
-          {t(
-            'enka.howto.uid',
-            'Enter your UID here. A change in the game can take a few minutes to show.'
-          )}
-        </li>
-      </Box>
-      <Typography variant="caption" color="text.secondary">
-        <Trans
-          t={t}
-          i18nKey="enka.note"
-          defaults="Data comes from <enka>Enka.Network</enka>. Only what your showcase characters wear is imported: for your whole inventory, use a <scanner>scanner</scanner>."
-          components={{
-            enka: (
-              <Link
-                href="https://enka.network/"
-                target="_blank"
-                rel="noreferrer"
-              />
-            ),
-            scanner: <Link component={RouterLink} to="/scanner" />,
-          }}
-        />
-      </Typography>
-    </>
-  )
-}
-
 function Preview({
-  showcase,
+  source,
+  profile,
   data,
   selected,
   setSelected,
@@ -366,8 +311,9 @@ function Preview({
   onChangeUid,
   disabled,
 }: {
-  showcase: EnkaShowcase
-  data: EnkaImport
+  source: ImportSource
+  profile: Profile
+  data: ImportData
   selected: Set<CharacterKey>
   setSelected: (s: Set<CharacterKey>) => void
   withGear: boolean
@@ -379,7 +325,7 @@ function Preview({
   const database = useDatabase()
   const { gender: dbGender } = useDBMeta()
   const gender = data.gender ?? dbGender
-  const { nickname, level } = showcase.playerInfo ?? {}
+  const { nickname, level, uid } = profile
   const rows = useMemo(
     () =>
       (data.good.characters ?? []).map((character) => {
@@ -411,6 +357,7 @@ function Preview({
   )
   const all = selected.size === rows.length
   const skippedChars = data.skipped.filter((s) => s.item === 'character').length
+  const skippedGear = data.skipped.length - skippedChars
   const artifacts = data.good.artifacts?.length ?? 0
 
   return (
@@ -428,10 +375,11 @@ function Preview({
           {[
             level &&
               t('enka.ar', { defaultValue: 'AR {{level}}', level: level }),
-            t('enka.uidValue', {
-              defaultValue: 'UID {{uid}}',
-              uid: showcase.uid,
-            }),
+            uid &&
+              t('enka.uidValue', {
+                defaultValue: 'UID {{uid}}',
+                uid,
+              }),
           ]
             .filter(Boolean)
             .join(' · ')}
@@ -443,7 +391,9 @@ function Preview({
           onClick={onChangeUid}
           disabled={disabled}
         >
-          {t('enka.changeUid', 'Change UID')}
+          {source === 'hoyolab'
+            ? t('hoyolab.changeFile', 'Use another file')
+            : t('enka.changeUid', 'Change UID')}
         </Button>
         <Box sx={{ flexGrow: 1 }} />
         <Button
@@ -518,10 +468,25 @@ function Preview({
       </Box>
       {skippedChars > 0 && (
         <Alert severity="info">
-          {t('enka.skipped', {
+          {source === 'hoyolab'
+            ? t('hoyolab.skipped', {
+                defaultValue:
+                  'Some characters in your Battle Chronicle are not in Stellar Optimizer yet ({{count}}).',
+                count: skippedChars,
+              })
+            : t('enka.skipped', {
+                defaultValue:
+                  'Some characters on this showcase are not in Stellar Optimizer yet ({{count}}).',
+                count: skippedChars,
+              })}
+        </Alert>
+      )}
+      {skippedGear > 0 && (
+        <Alert severity="info">
+          {t('import.skippedGear', {
             defaultValue:
-              'Some characters on this showcase are not in Stellar Optimizer yet ({{count}}).',
-            count: skippedChars,
+              'Some weapons or artifacts are not in Stellar Optimizer yet and are left out ({{count}}).',
+            count: skippedGear,
           })}
         </Alert>
       )}

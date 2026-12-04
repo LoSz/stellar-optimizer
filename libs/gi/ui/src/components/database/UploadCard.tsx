@@ -8,6 +8,7 @@ import {
   type MergeResultCounter,
 } from '@genshin-optimizer/gi/db'
 import { DatabaseContext } from '@genshin-optimizer/gi/db-ui'
+import { hoyolabToGood, isHoyolabData } from '@genshin-optimizer/gi/good'
 import { CheckBox, CheckBoxOutlineBlank, FileOpen } from '@mui/icons-material'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import TextSnippetIcon from '@mui/icons-material/TextSnippet'
@@ -61,6 +62,9 @@ export function UploadCard({
         return undefined
       }
       // Figure out the file format
+      // (a HoYoLAB Battle Chronicle export has only what characters wear: the rest of the inventory stays)
+      const hoyolab = isHoyolabData(parsed)
+      if (hoyolab) parsed = hoyolabToGood(parsed).good
       if (parsed.format === 'GOOD') {
         // Parse as GOOD format
         const copyStorage = new SandboxStorage()
@@ -71,7 +75,7 @@ export function UploadCard({
         )
         const importResult = importedDatabase.importGOOD(
           parsed,
-          keepWepArtiNotInImport,
+          keepWepArtiNotInImport || hoyolab,
           keepCharNotInImport,
           ignoreDups
         )

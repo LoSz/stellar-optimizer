@@ -1,0 +1,680 @@
+{
+ "format": "HoYoLAB",
+ "game": "genshin",
+ "version": 1,
+ "source": "test",
+ "uid": "800000001",
+ "server": "os_asia",
+ "nickname": "Tester",
+ "level": 60,
+ "details": [
+  {
+   "list": [
+    {
+     "base": {
+      "id": 10000046,
+      "name": "Hu Tao",
+      "element": "Pyro",
+      "level": 90,
+      "rarity": 5,
+      "actived_constellation_num": 3
+     },
+     "weapon": {
+      "id": 13501,
+      "name": "Staff of Homa",
+      "level": 90,
+      "promote_level": 6,
+      "affix_level": 1,
+      "main_property": {
+       "property_type": 4,
+       "value": "608",
+       "times": 0
+      },
+      "sub_property": {
+       "property_type": 22,
+       "value": "66.2%",
+       "times": 0
+      }
+     },
+     "relics": [
+      {
+       "id": 0,
+       "name": "",
+       "pos": 1,
+       "rarity": 5,
+       "level": 20,
+       "set": {
+        "id": 15006,
+        "name": "Crimson Witch of Flames"
+       },
+       "main_property": {
+        "property_type": 2,
+        "value": "4,780",
+        "times": 0
+       },
+       "sub_property_list": [
+        {
+         "property_type": 20,
+         "value": "10.5%",
+         "times": 2
+        },
+        {
+         "property_type": 22,
+         "value": "21.8%",
+         "times": 2
+        },
+        {
+         "property_type": 28,
+         "value": "23",
+         "times": 0
+        },
+        {
+         "property_type": 3,
+         "value": "5.3%",
+         "times": 0
+        }
+       ]
+      },
+      {
+       "id": 0,
+       "name": "",
+       "pos": 2,
+       "rarity": 5,
+       "level": 20,
+       "set": {
+        "id": 15006,
+        "name": "Crimson Witch of Flames"
+       },
+       "main_property": {
+        "property_type": 5,
+        "value": "311",
+        "times": 0
+       },
+       "sub_property_list": [
+        {
+         "property_type": 20,
+         "value": "3.9%",
+         "times": 0
+        },
+        {
+         "property_type": 22,
+         "value": "28.0%",
+         "times": 3
+        },
+        {
+         "property_type": 23,
+         "value": "5.2%",
+         "times": 0
+        },
+        {
+         "property_type": 2,
+         "value": "299",
+         "times": 0
+        }
+       ]
+      },
+      {
+       "id": 0,
+       "name": "",
+       "pos": 3,
+       "rarity": 5,
+       "level": 20,
+       "set": {
+        "id": 15006,
+        "name": "Crimson Witch of Flames"
+       },
+       "main_property": {
+        "property_type": 3,
+        "value": "46.6%",
+        "times": 0
+       },
+       "sub_property_list": [
+        {
+         "property_type": 20,
+         "value": "7.0%",
+         "times": 1
+        },
+        {
+         "property_type": 22,
+         "value": "14.0%",
+         "times": 1
+        },
+        {
+         "property_type": 28,
+         "value": "40",
+         "times": 1
+        },
+        {
+         "property_type": 8,
+         "value": "19",
+         "times": 0
+        }
+       ]
+      },
+      {
+       "id": 0,
+       "name": "",
+       "pos": 4,
+       "rarity": 5,
+       "level": 20,
+       "set": {
+        "id": 15006,
+        "name": "Crimson Witch of Flames"
+       },
+       "main_property": {
+        "property_type": 40,
+        "value": "46.6%",
+        "times": 0
+       },
+       "sub_property_list": [
+        {
+         "property_type": 20,
+         "value": "6.6%",
+         "times": 1
+        },
+        {
+         "property_type": 22,
+         "value": "20.2%",
+         "times": 2
+        },
+        {
+         "property_type": 6,
+         "value": "5.8%",
+         "times": 0
+        },
+        {
+         "property_type": 9,
+         "value": "7.3%",
+         "times": 0
+        }
+       ]
+      },
+      {
+       "id": 0,
+       "name": "",
+       "pos": 5,
+       "rarity": 5,
+       "level": 20,
+       "set": {
+        "id": 99999,
+        "name": "Unreleased Set"
+       },
+       "main_property": {
+        "property_type": 22,
+        "value": "62.2%",
+        "times": 0
+       },
+       "sub_property_list": [
+        {
+         "property_type": 20,
+         "value": "9.7%",
+         "times": 2
+        }
+       ]
+      }
+     ],
+     "constellations": [
+      {
+       "id": 1,
+       "pos": 1,
+       "name": "C1",
+       "effect": "Some effect.",
+       "is_actived": true
+      },
+      {
+       "id": 2,
+       "pos": 2,
+       "name": "C2",
+       "effect": "Some effect.",
+       "is_actived": true
+      },
+      {
+       "id": 3,
+       "pos": 3,
+       "name": "C3",
+       "effect": "Increases the Level of <color=#FFD780FF>Guide to Afterlife</color> by 3.\\nMaximum upgrade level is 15.",
+       "is_actived": true
+      },
+      {
+       "id": 4,
+       "pos": 4,
+       "name": "C4",
+       "effect": "Some effect.",
+       "is_actived": false
+      },
+      {
+       "id": 5,
+       "pos": 5,
+       "name": "C5",
+       "effect": "Increases the Level of <color=#FFD780FF>Spirit Soother</color> by 3.\\nMaximum upgrade level is 15.",
+       "is_actived": false
+      },
+      {
+       "id": 6,
+       "pos": 6,
+       "name": "C6",
+       "effect": "Some effect.",
+       "is_actived": false
+      }
+     ],
+     "skills": [
+      {
+       "skill_id": 10461,
+       "skill_type": 1,
+       "name": "Normal Attack: Secret Spear of Wangsheng",
+       "level": 10,
+       "is_unlock": true
+      },
+      {
+       "skill_id": 10462,
+       "skill_type": 1,
+       "name": "Guide to Afterlife",
+       "level": 13,
+       "is_unlock": true
+      },
+      {
+       "skill_id": 10463,
+       "skill_type": 1,
+       "name": "Spirit Soother",
+       "level": 10,
+       "is_unlock": true
+      },
+      {
+       "skill_id": 10465,
+       "skill_type": 2,
+       "name": "Flutter By",
+       "level": 1,
+       "is_unlock": true
+      }
+     ]
+    },
+    {
+     "base": {
+      "id": 10000002,
+      "name": "Kamisato Ayaka",
+      "element": "Cryo",
+      "level": 80,
+      "rarity": 5,
+      "actived_constellation_num": 0
+     },
+     "weapon": {
+      "id": 11509,
+      "name": "Mistsplitter Reforged",
+      "level": 80,
+      "promote_level": 5,
+      "affix_level": 2
+     },
+     "relics": [
+      {
+       "id": 0,
+       "name": "",
+       "pos": 4,
+       "rarity": 5,
+       "level": 20,
+       "set": {
+        "id": 14001,
+        "name": "Blizzard Strayer"
+       },
+       "main_property": {
+        "property_type": 46,
+        "value": "46.6%",
+        "times": 0
+       },
+       "sub_property_list": [
+        {
+         "property_type": 22,
+         "value": "14.8%",
+         "times": 0
+        }
+       ]
+      }
+     ],
+     "constellations": [
+      {
+       "id": 1,
+       "pos": 1,
+       "name": "C1",
+       "effect": "x",
+       "is_actived": false
+      },
+      {
+       "id": 2,
+       "pos": 2,
+       "name": "C2",
+       "effect": "x",
+       "is_actived": false
+      },
+      {
+       "id": 3,
+       "pos": 3,
+       "name": "C3",
+       "effect": "x",
+       "is_actived": false
+      },
+      {
+       "id": 4,
+       "pos": 4,
+       "name": "C4",
+       "effect": "x",
+       "is_actived": false
+      },
+      {
+       "id": 5,
+       "pos": 5,
+       "name": "C5",
+       "effect": "x",
+       "is_actived": false
+      },
+      {
+       "id": 6,
+       "pos": 6,
+       "name": "C6",
+       "effect": "x",
+       "is_actived": false
+      }
+     ],
+     "skills": [
+      {
+       "skill_id": 10024,
+       "skill_type": 1,
+       "name": "Normal Attack: Kamisato Art: Kabuki",
+       "level": 6,
+       "is_unlock": true
+      },
+      {
+       "skill_id": 10018,
+       "skill_type": 1,
+       "name": "Kamisato Art: Hyouka",
+       "level": 8,
+       "is_unlock": true
+      },
+      {
+       "skill_id": 10013,
+       "skill_type": 1,
+       "name": "Kamisato Art: Senho",
+       "level": 1,
+       "is_unlock": true
+      },
+      {
+       "skill_id": 10019,
+       "skill_type": 1,
+       "name": "Kamisato Art: Soumetsu",
+       "level": 9,
+       "is_unlock": true
+      }
+     ]
+    }
+   ],
+   "property_map": {
+    "2": {
+     "property_type": 2,
+     "name": "HP",
+     "filter_name": "HP"
+    },
+    "3": {
+     "property_type": 3,
+     "name": "HP",
+     "filter_name": "HP"
+    },
+    "5": {
+     "property_type": 5,
+     "name": "ATK",
+     "filter_name": "ATK"
+    },
+    "6": {
+     "property_type": 6,
+     "name": "ATK",
+     "filter_name": "ATK"
+    },
+    "8": {
+     "property_type": 8,
+     "name": "DEF",
+     "filter_name": "DEF"
+    },
+    "9": {
+     "property_type": 9,
+     "name": "DEF",
+     "filter_name": "DEF"
+    },
+    "20": {
+     "property_type": 20,
+     "name": "CRIT Rate",
+     "filter_name": "CRIT Rate"
+    },
+    "22": {
+     "property_type": 22,
+     "name": "CRIT DMG",
+     "filter_name": "CRIT DMG"
+    },
+    "23": {
+     "property_type": 23,
+     "name": "Energy Recharge",
+     "filter_name": "Energy Recharge"
+    },
+    "28": {
+     "property_type": 28,
+     "name": "Elemental Mastery",
+     "filter_name": "Elemental Mastery"
+    },
+    "40": {
+     "property_type": 40,
+     "name": "Pyro DMG Bonus",
+     "filter_name": "Pyro DMG Bonus"
+    },
+    "46": {
+     "property_type": 46,
+     "name": "Cryo DMG Bonus",
+     "filter_name": "Cryo DMG Bonus"
+    }
+   }
+  },
+  {
+   "list": [
+    {
+     "base": {
+      "id": 10000007,
+      "name": "Traveler",
+      "element": "Dendro",
+      "level": 70,
+      "rarity": 5,
+      "actived_constellation_num": 0
+     },
+     "weapon": {
+      "id": 11501,
+      "name": "Aquila Favonia",
+      "level": 70,
+      "promote_level": 4,
+      "affix_level": 1
+     },
+     "relics": [],
+     "constellations": [],
+     "skills": [
+      {
+       "skill_id": 100547,
+       "skill_type": 1,
+       "name": "Normal Attack: Foreign Fieldcleaver",
+       "level": 1,
+       "is_unlock": true
+      },
+      {
+       "skill_id": 10117,
+       "skill_type": 1,
+       "name": "Razorgrass Blade",
+       "level": 6,
+       "is_unlock": true
+      },
+      {
+       "skill_id": 10118,
+       "skill_type": 1,
+       "name": "Surgent Manifestation",
+       "level": 6,
+       "is_unlock": true
+      }
+     ]
+    },
+    {
+     "base": {
+      "id": 10009999,
+      "name": "Someone New",
+      "element": "Hydro",
+      "level": 90,
+      "actived_constellation_num": 0
+     },
+     "weapon": {
+      "id": 19999,
+      "name": "New Sword",
+      "level": 90,
+      "promote_level": 6,
+      "affix_level": 1
+     },
+     "relics": [],
+     "skills": [],
+     "constellations": []
+    },
+    {
+     "base": {
+      "id": 10000032,
+      "name": "Bennett",
+      "element": "Pyro",
+      "level": 80,
+      "actived_constellation_num": 6
+     },
+     "weapon": {
+      "id": 19999,
+      "name": "New Sword",
+      "level": 90,
+      "promote_level": 6,
+      "affix_level": 1
+     },
+     "relics": [],
+     "constellations": [
+      {
+       "id": 1,
+       "pos": 1,
+       "name": "C1",
+       "effect": "y",
+       "is_actived": true
+      },
+      {
+       "id": 2,
+       "pos": 2,
+       "name": "C2",
+       "effect": "y",
+       "is_actived": true
+      },
+      {
+       "id": 3,
+       "pos": 3,
+       "name": "C3",
+       "effect": "Increases the Level of Passion Overload by 3.",
+       "is_actived": true
+      },
+      {
+       "id": 4,
+       "pos": 4,
+       "name": "C4",
+       "effect": "y",
+       "is_actived": true
+      },
+      {
+       "id": 5,
+       "pos": 5,
+       "name": "C5",
+       "effect": "Increases the Level of Fantastic Voyage by 3.",
+       "is_actived": true
+      },
+      {
+       "id": 6,
+       "pos": 6,
+       "name": "C6",
+       "effect": "y",
+       "is_actived": true
+      }
+     ],
+     "skills": [
+      {
+       "skill_id": 10321,
+       "skill_type": 1,
+       "name": "Normal Attack: Strike of Fortune",
+       "level": 1
+      },
+      {
+       "skill_id": 10322,
+       "skill_type": 1,
+       "name": "Passion Overload",
+       "level": 11
+      },
+      {
+       "skill_id": 10323,
+       "skill_type": 1,
+       "name": "Fantastic Voyage",
+       "level": 13
+      }
+     ]
+    }
+   ],
+   "property_map": {
+    "2": {
+     "property_type": 2,
+     "name": "HP",
+     "filter_name": "HP"
+    },
+    "3": {
+     "property_type": 3,
+     "name": "HP",
+     "filter_name": "HP"
+    },
+    "5": {
+     "property_type": 5,
+     "name": "ATK",
+     "filter_name": "ATK"
+    },
+    "6": {
+     "property_type": 6,
+     "name": "ATK",
+     "filter_name": "ATK"
+    },
+    "8": {
+     "property_type": 8,
+     "name": "DEF",
+     "filter_name": "DEF"
+    },
+    "9": {
+     "property_type": 9,
+     "name": "DEF",
+     "filter_name": "DEF"
+    },
+    "20": {
+     "property_type": 20,
+     "name": "CRIT Rate",
+     "filter_name": "CRIT Rate"
+    },
+    "22": {
+     "property_type": 22,
+     "name": "CRIT DMG",
+     "filter_name": "CRIT DMG"
+    },
+    "23": {
+     "property_type": 23,
+     "name": "Energy Recharge",
+     "filter_name": "Energy Recharge"
+    },
+    "28": {
+     "property_type": 28,
+     "name": "Elemental Mastery",
+     "filter_name": "Elemental Mastery"
+    },
+    "40": {
+     "property_type": 40,
+     "name": "Pyro DMG Bonus",
+     "filter_name": "Pyro DMG Bonus"
+    },
+    "46": {
+     "property_type": 46,
+     "name": "Cryo DMG Bonus",
+     "filter_name": "Cryo DMG Bonus"
+    }
+   }
+  }
+ ]
+}
