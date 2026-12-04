@@ -10,6 +10,8 @@ on:
 
 jobs:
   call-build:
+    # upstream's external preview repo; forks without it use pages.yml
+    if: ${{ vars.PR_REPO != '' }}
     uses: ./.github/workflows/build-frontend.yml
     with:
       frontend_name: 'frontend'

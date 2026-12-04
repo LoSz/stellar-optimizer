@@ -1,0 +1,211 @@
+name: GitHub Pages
+run-name: >-
+  Pages ${{ github.event_name == 'pull_request' && format('preview for PR {0} - {1}', github.event.number, github.event.pull_request.title) || (inputs.pr && format('preview for PR {0}', inputs.pr) || format('deploy of {0}', github.ref_name)) }}
+
+# Publishes the frontend to this repository's own `gh-pages` branch:
+#   - the default branch at   https://<owner>.github.io/<repo>/
+#   - each open PR at         https://<owner>.github.io/<repo>/pr/<number>/
+# A PR's preview is removed when the PR closes. The URL is posted on the PR. PRs whose branch
+# predates this workflow: run it by hand (Actions → GitHub Pages → Run workflow) with their number.
+# One-time setup: Settings → Pages → Build and deployment → Source "Deploy from a branch",
+# branch `gh-pages`, folder `/ (root)` (the branch is created by the first run).
+# Previews share the site's origin, so they share browser storage (the database) with the
+# main deploy: test database changes in a private window.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  # Run by hand to (re)deploy the default branch, or with `pr` to deploy any open PR's head,
+  # e.g. a PR opened before this workflow existed on its branch
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 'PR number to deploy as a preview (empty: the default branch)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Nothing to build for a closed PR; fork PRs get a read-only token, so they can't deploy here
+    if: >-
+      github.event.action != 'closed' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: pages-build-${{ github.event.number || inputs.pr || github.ref }}
+      cancel-in-progress: true
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+    steps:
+      - name: Check inputs
+        env:
+          PR: ${{ inputs.pr }}
+        run: '[[ "$PR" =~ ^[0-9]*$ ]] || { echo "pr must be a PR number"; exit 1; }'
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.pr && format('refs/pull/{0}/head', inputs.pr) || '' }}
+      - name: Commit being built
+        id: sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'yarn'
+      - name: Yarn install
+        run: yarn install --immutable
+      # The build ships PNG art as WebP when cwebp is installed (see apps/frontend/vite-plugin-webp.mts):
+      # shrinks the site, so the main site plus a few previews stay under the 1 GB Pages limit
+      - name: Install cwebp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends webp
+      - uses: actions/cache@v5
+        with:
+          path: node_modules/.cache/go-webp
+          key: go-webp-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: go-webp-${{ runner.os }}-
+      - name: Setup .env
+        if: ${{ vars.ENVFILE != '' }}
+        run: printf '%s' "$ENVFILE" > apps/frontend/.env.local
+        env:
+          ENVFILE: ${{ vars.ENVFILE }}
+      - name: Build frontend
+        run: yarn run nx run frontend:build:production
+        env:
+          NX_URL_GITHUB_GO_CURRENT_VERSION: 'https://github.com/${{ github.repository }}/commit/${{ steps.sha.outputs.sha }}'
+          NX_DAEMON: false
+      - name: Check the build
+        run: test -f dist/apps/frontend/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages-site
+          path: dist/apps/frontend
+          retention-days: 3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # One writer to gh-pages at a time; queued deploys are not cancelled
+    concurrency:
+      group: pages-gh-pages-branch
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    environment:
+      name: ${{ (github.event.number || inputs.pr) && 'preview' || 'pages' }}
+      url: ${{ steps.publish.outputs.url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-site
+          path: site
+      - name: Check out (or create) gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads "$url" gh-pages >/dev/null; then
+            git clone --quiet --depth 1 --branch gh-pages "$url" gh-pages
+          else
+            git init --quiet -b gh-pages gh-pages
+            git -C gh-pages remote add origin "$url"
+          fi
+      - name: Publish
+        id: publish
+        env:
+          PR: ${{ github.event.number || inputs.pr }}
+          SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          set -euo pipefail
+          cd gh-pages
+          if [ -n "$PR" ]; then
+            dest="pr/$PR"
+            rm -rf "$dest"
+            mkdir -p "$dest"
+            cp -a ../site/. "$dest/"
+          else
+            dest=""
+            # the default branch owns the root; keep the PR previews
+            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name pr -exec rm -rf {} +
+            cp -a ../site/. .
+          fi
+          touch .nojekyll
+          git add -A
+          git commit --quiet --allow-empty -m "deploy ${dest:-main} ${SHA}"
+          for i in 1 2 3 4; do
+            git push --quiet origin gh-pages && break
+            [ "$i" = 4 ] && exit 1
+            sleep $((i * 5))
+            git pull --quiet --rebase origin gh-pages
+          done
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [ "$repo" = "$owner.github.io" ]; then base="https://$owner.github.io/"; else base="https://$owner.github.io/$repo/"; fi
+          echo "url=${base}${dest:+$dest/}" >> "$GITHUB_OUTPUT"
+      - name: Comment the preview URL on the PR
+        if: github.event.number || inputs.pr
+        uses: actions/github-script@v7
+        env:
+          PR: ${{ github.event.number || inputs.pr }}
+          URL: ${{ steps.publish.outputs.url }}
+          SHA: ${{ needs.build.outputs.sha }}
+        with:
+          script: |
+            const marker = '<!-- pages-preview -->'
+            const body = `${marker}\n**Preview:** ${process.env.URL}\n\nBuilt from ${process.env.SHA}. GitHub Pages can take a few minutes to update. Previews share browser storage with the main site, so try database changes in a private window.`
+            const issue_number = Number(process.env.PR)
+            const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number, per_page: 100 })
+            const mine = comments.find((c) => c.user?.type === 'Bot' && c.body?.includes(marker))
+            if (mine) await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body })
+            else await github.rest.issues.createComment({ ...context.repo, issue_number, body })
+
+  cleanup:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: pages-gh-pages-branch
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Remove the PR preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.number }}
+        run: |
+          set -euo pipefail
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git ls-remote --exit-code --heads "$url" gh-pages >/dev/null || exit 0
+          git clone --quiet --depth 1 --branch gh-pages "$url" gh-pages
+          cd gh-pages
+          [ -d "pr/$PR" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r --quiet "pr/$PR"
+          git commit --quiet -m "remove preview pr/$PR"
+          for i in 1 2 3 4; do
+            git push --quiet origin gh-pages && break
+            [ "$i" = 4 ] && exit 1
+            sleep $((i * 5))
+            git pull --quiet --rebase origin gh-pages
+          done
+      - name: Note it on the PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const marker = '<!-- pages-preview -->'
+            const issue_number = context.issue.number
+            const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number, per_page: 100 })
+            const mine = comments.find((c) => c.user?.type === 'Bot' && c.body?.includes(marker))
+            if (mine) await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body: `${marker}\nPreview removed (PR closed).` })
