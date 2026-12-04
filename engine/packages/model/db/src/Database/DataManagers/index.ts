@@ -127,6 +127,13 @@ import { validateTeamOpt } from './teamOptSchema'
 
 export type { RotationDocumentField } from './Team'
 
+import type { OptConfigFile } from './rotationConfig'
+import {
+  exportOptConfigFile,
+  importOptConfigFile,
+  parseOptConfigFile,
+  saveRotationConfig,
+} from './rotationConfig'
 import type { TeamRotation } from './TeamRotation'
 import {
   applyTeamRotation,
@@ -163,6 +170,7 @@ export type {
   LoadoutDatum,
   LoadoutExportSetting,
   OptConfig,
+  OptConfigFile,
   PandoArtIds,
   PandoCritModeKey,
   PandoGeneratedBuild,
@@ -208,8 +216,10 @@ export {
   defaultInitialWeaponKey,
   defaultTeamOptKqm,
   defLoadoutExportSetting,
+  exportOptConfigFile,
   forcedSet,
   handleArtSetExclusion,
+  importOptConfigFile,
   initCharTC,
   initCustomMultiTarget,
   initCustomTarget,
@@ -235,8 +245,10 @@ export {
   pandoStatFilterStatQtKeys,
   pandoTeammateMembers,
   pandoTeamSrcKeys,
+  parseOptConfigFile,
   parseTeamRotation,
   restoreCustomEnemy,
+  saveRotationConfig,
   TEAM_OPT_MAX_ATTACKS,
   TEAM_ROTATION_TYPE,
   teamOptEnergyRotationFields,

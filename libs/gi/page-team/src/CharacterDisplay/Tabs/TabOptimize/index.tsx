@@ -113,6 +113,7 @@ import BuildAlert from './Components/BuildAlert'
 import { BuildsHeader } from './Components/BuildsHeader'
 import ChartCard from './Components/ChartCard'
 import { OptCharacterCard } from './Components/OptCharacterCard'
+import { OptConfigFileCard } from './Components/OptConfigFileCard'
 import OptimizationTargetSelector from './Components/OptimizationTargetSelector'
 import {
   ArtifactPoolCard,
@@ -710,6 +711,7 @@ export default function TabBuild() {
           <OptCharacterCard characterKey={characterKey} />
           <BonusStatsCard />
           <MultiTargetCard />
+          <OptConfigFileCard disabled={generatingBuilds} />
         </Grid>
         {/* 2 */}
         <Grid
