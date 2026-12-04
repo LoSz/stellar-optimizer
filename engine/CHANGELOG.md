@@ -3,6 +3,7 @@
 Newest first. One line per change: `- <local time with offset> · <commit> · <scope>: <summary>`.
 See AGENTS.md for the rules.
 
+- 2026-12-05 05:11 +05:30 · pending · optimizers/kqm: sensitivityClient's @ts-expect-error back on the import.meta line, which formatting had moved down a line
 - 2026-12-05 05:00 +05:30 · f2affc6b · common/database: appStorage.ts and kqm's sensitivityClient.ts formatted as biome wants (CI's format check)
 - 2026-12-05 01:55 +05:30 · 7f5ece29 · team: the stats shown for a hit are the ones its damage takes: attackLayer (an attack's bonus stats, stat snapshots, hit mode, talent multiplier, reaction and infusion) split from attackNode, and attackHitData's `target` is the attacker's data with it, the damage that formula in it (a player report: the attack window's buff list showed Sucrose's A4 from her EM at each hit, 182.9, while the damage took her EM at the Skill, 269.7; an attack's own bonus stats were missing from its stats too); a snapshot whose buff the attack has off adds nothing (`statSnapshots`' `buff`; a "without this buff" comparison kept it); momentTargets gives a timeline moment's members their snapshots the same way; rotationSnapshots.test.ts
 - 2026-12-05 01:55 +05:30 · 7f5ece29 · sim: an owner's snapshot names its buff (`buff`, Hu Tao's stance included), and momentSnapshots gives the snapshots each member takes at a frame, as a hit of theirs then would
