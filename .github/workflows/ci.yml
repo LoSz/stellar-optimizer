@@ -31,7 +31,7 @@ jobs:
           yarn run nx run-many -t lint --args=""
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
       - name: Get Cache Key
@@ -55,9 +55,11 @@ jobs:
       - name: Yarn Install
         run: |
           yarn install --immutable
+      # One project at a time: each vitest run already uses every core, and several at once on a
+      # 4-core runner push heavy tests past vitest's 5 s timeout
       - name: Run Tests
         run: |
-          yarn run nx run-many --target=test
+          yarn run nx run-many --target=test --parallel=1
   format:
     runs-on: ubuntu-latest
     timeout-minutes: 20
