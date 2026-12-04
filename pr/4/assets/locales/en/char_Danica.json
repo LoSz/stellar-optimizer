@@ -1,0 +1,13 @@
+{
+  "anchorCond": "Storm Anchor is present",
+  "maidCond": "Attendant Form",
+  "defenseMaid": "Maid: Royal Guard (after Will to Protect)",
+  "battleMaid": "Maid: Cleaner (after Will to Purge)",
+  "burstEnhCond": "Elemental Burst cast in Radiance: Stellar-Conduct (Attendant Form enhanced)",
+  "hit1ScDmg": "1-Hit Stellar-Conduct DMG (Radiance)",
+  "hit5ScDmg": "5-Hit Stellar-Conduct DMG (Radiance)",
+  "a4Cond": "Will to Purge casts in Maid: Cleaner (ATK SPD stacks)",
+  "c2ToastCond": "\"Raise a Chorus\" stack consumed by a Stellar-Conduct reaction",
+  "c2SelfToastCond": "\"Raise a Chorus\" stacks Danica consumes on her Stellar-Conduct hit (Maid: Cleaner, up to 2)",
+  "c2DecreeDmg": "Will to Purge with Cleansing Edict (not again while the Storm Anchor lasts, 150%)"
+}

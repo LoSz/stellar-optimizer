@@ -1,0 +1,1 @@
+import{t as e}from"./rolldown-runtime-C0FnF6B9.js";import{W as t,or as n}from"./CardThemed-CixpZkXC.js";import{t as r}from"./createSvgIcon-lAZc_uLb.js";var i=e((e=>{var i=t();Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var a=i(r()),o=n();e.default=(0,a.default)((0,o.jsx)(`path`,{d:`M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z`}),`Add`)}));export{i as t};

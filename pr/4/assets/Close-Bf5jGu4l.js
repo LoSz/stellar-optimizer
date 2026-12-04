@@ -1,0 +1,1 @@
+import{o as e}from"./rolldown-runtime-C0FnF6B9.js";import{u as t}from"./useTranslation-BN8wiJsN.js";import{S as n,or as r,x as i}from"./CardThemed-CixpZkXC.js";t(),n();var a=e(r()),o=i((0,a.jsx)(`path`,{d:`M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z`}),`Close`);export{o as t};
