@@ -1331,6 +1331,7 @@ export default function TeamBuildWorkspace({
             <RotationTransfer
               members={members}
               teamOpt={teamOpt}
+              teamName={team?.name}
               onImport={importAttacks}
               hasWrittenRotation={!!writtenRotation}
               disabled={running}
