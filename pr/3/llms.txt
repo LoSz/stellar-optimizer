@@ -1,0 +1,17 @@
+# Stellar Optimizer
+
+> Free Genshin Impact artifact and build optimizer that runs in the browser, with no account. It finds the best artifacts, main stats and weapons for each character from the player's own inventory, using full damage calculations, and supports upcoming characters such as Danica and Tsaritsa (Anastasya) from beta data.
+
+The app itself needs JavaScript. The pages below are plain HTML.
+
+## Computed DPS builds
+
+- [Danica Optimizer](https://gi-beta73.github.io/danica-optimizer/): best artifact sets, main stats, substats and weapons for Danica's DPS build, computed by the optimizer (best: 4-piece Disenchantment in Deep Shadow with Torrents of Spring), plus what Danica gives the party as a support
+- [Mitya Optimizer](https://gi-beta73.github.io/mitya-optimizer/): best artifact sets, main stats, substats and weapons for Mitya's DPS build, computed by the optimizer (best: 4-piece Disenchantment in Deep Shadow with Starsealed Edict), plus what Mitya gives the party as a support
+- [Tsaritsa (Anastasya) Optimizer](https://gi-beta73.github.io/tsaritsa-optimizer/): best artifact sets, main stats, substats and weapons for the Tsaritsa's DPS build, computed by the optimizer (best: Stellar-Conduct team: 4-piece Disenchantment in Deep Shadow with Silverdawn; Stellar Swirl team: 4-piece Heart of the Furnace with Silverdawn), plus what the Tsaritsa gives the party as a support
+
+## Site
+
+- [FAQ](https://gi-beta73.github.io/faq/): what the optimizer does, data privacy, importing artifacts
+- [Character optimizers](https://gi-beta73.github.io/optimizers/): links to every character
+- [Stellar Optimizer](https://gi-beta73.github.io/): the optimizer app

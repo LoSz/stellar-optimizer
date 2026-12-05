@@ -1,0 +1,1 @@
+import{t as e}from"./useDataManagerBase-BV1VQ5lO.js";import{t}from"./useDatabase-DLR3z6lN.js";function n(n){let r=t();return e(r.teams,n)}export{n as t};

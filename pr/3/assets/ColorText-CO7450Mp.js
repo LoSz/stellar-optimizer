@@ -1,0 +1,1 @@
+import{A as e,k as t}from"./emotion-react-jsx-runtime.browser.esm-CcO0NCyO.js";t();var n=e(`span`)(({theme:e,color:t,variant:n=`main`})=>{if(!t)return{};if(!(t in e.palette))return{color:t};let r=e.palette[t][n];return r?{color:r}:{}});export{n as t};
