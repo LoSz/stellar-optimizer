@@ -1,0 +1,1 @@
+import{A as e,k as t}from"./emotion-react-jsx-runtime.browser.esm-CcO0NCyO.js";t();var n=e(`img`)({width:`100%`,height:`auto`});export{n as t};

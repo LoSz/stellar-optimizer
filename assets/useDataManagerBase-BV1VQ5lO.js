@@ -1,0 +1,1 @@
+import{o as e}from"./rolldown-runtime-C0FnF6B9.js";import{u as t}from"./useTranslation-BN8wiJsN.js";var n=e(t());function r(e,t){return(0,n.useSyncExternalStore)((0,n.useCallback)(n=>e.follow(t,n),[e,t]),()=>e.get(t))}export{r as t};

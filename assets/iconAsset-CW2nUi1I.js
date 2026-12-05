@@ -1,0 +1,1 @@
+import{g as e}from"./Trans-qayUwS-g.js";function t(t,n){return e(t,`icon`,n)||``}export{t};

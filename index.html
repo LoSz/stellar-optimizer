@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Stellar Optimizer: Genshin Impact Artifact &amp; Build Optimizer</title>
+    <meta name="application-name" content="Stellar Optimizer" />
+    <meta name="apple-mobile-web-app-title" content="Stellar Optimizer" />
+    <base href="" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="license" href="LICENSE.txt" />
+    <meta name="theme-color" content="#08080a" />
+    <meta
+      name="google-site-verification"
+      content="DGeHq3Brz16RomyNiNV4y2tjA5JZbFq9tnt6zOYIoqU"
+    />
+    <meta
+      name="description"
+      content="Free Genshin Impact optimizer: find the best artifacts, weapons and teams for every character from your own inventory, with full damage calculations."
+    />
+    <link rel="canonical" href="https://gi-beta73.github.io/" />
+    <meta property="og:site_name" content="Stellar Optimizer" />
+    <meta
+      property="og:url"
+      content="https://gi-beta73.github.io/"
+    />
+    <meta property="og:title" content="Stellar Optimizer: Genshin Impact Artifact &amp; Build Optimizer" />
+    <meta
+      property="og:description"
+      content="Free Genshin Impact optimizer: find the best artifacts, weapons and teams for every character from your own inventory, with full damage calculations."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://gi-beta73.github.io/og-image.png?v=2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Stellar Optimizer: Genshin Impact build optimizer, with a team DPS result" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Stellar Optimizer: Genshin Impact Artifact &amp; Build Optimizer" />
+    <meta name="twitter:description" content="Free Genshin Impact optimizer: find the best artifacts, weapons and teams for every character from your own inventory, with full damage calculations." />
+    <meta name="twitter:image" content="https://gi-beta73.github.io/og-image.png?v=2" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gi-beta73.github.io/#website","url":"https://gi-beta73.github.io/","name":"Stellar Optimizer","description":"Free Genshin Impact optimizer: find the best artifacts, weapons and teams for every character from your own inventory, with full damage calculations."},{"@type":"WebApplication","@id":"https://gi-beta73.github.io/#app","name":"Stellar Optimizer","url":"https://gi-beta73.github.io/","description":"Free Genshin Impact optimizer: find the best artifacts, weapons and teams for every character from your own inventory, with full damage calculations.","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://gi-beta73.github.io/og-image.png?v=2"}]}</script>
+    <!--
+      The page's colours from the first paint (the theme's: same as the app's CssBaseline, so
+      nothing changes when the app takes over), and the loading screen #root shows until then: the
+      logo is the loader (a light orbiting its ring, its star twinkling).
+    -->
+    <style>html,body{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#08080a;margin:0}.boot{box-sizing:border-box;color:#ece5d899;text-align:center;background:radial-gradient(900px 520px at 50% 40%,#ece5d806,#0000 65%),#08080a;flex-direction:column;width:100%;min-height:100dvh;font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;position:relative;overflow:hidden}.boot:before{content:"";pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#ece5d880,#0000),radial-gradient(1px 1px at 27% 72%,#ece5d859,#0000),radial-gradient(1.5px 1.5px at 38% 9%,#ece5d84d,#0000),radial-gradient(1px 1px at 61% 82%,#ece5d866,#0000),radial-gradient(1.5px 1.5px at 74% 22%,#ece5d873,#0000),radial-gradient(1px 1px at 86% 61%,#ece5d859,#0000),radial-gradient(1px 1px at 92% 12%,#ece5d84d,#0000),radial-gradient(1.5px 1.5px at 6% 54%,#ece5d859,#0000),radial-gradient(1px 1px at 52% 94%,#ece5d84d,#0000);position:absolute;inset:0}.boot-center{flex:1;place-items:center;padding:48px 24px 24px;display:grid;position:relative}.boot-mark-wrap{width:76px;height:76px;margin:0 auto 28px;position:relative}.boot-mark-wrap:before{content:"";background:radial-gradient(closest-side,#ece5d80d,#0000);border-radius:50%;animation:3.2s ease-in-out infinite boot-breathe;position:absolute;inset:-40px}.boot-mark{aspect-ratio:412/400;width:100%;position:relative}.boot-ring,.boot-star{position:absolute;-webkit-mask-position:50%;mask-position:50%;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}.boot-ring{background:#ece5d866;width:92.23%;height:95%;top:2.5%;left:2.43%;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='66 66 380 380'%3E%3Cpath d='M336.3 83.8A190 190 0 1 0 439.53 206.82L397.03 218.21A146 146 0 1 1 317.7 123.68Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='66 66 380 380'%3E%3Cpath d='M336.3 83.8A190 190 0 1 0 439.53 206.82L397.03 218.21A146 146 0 1 1 317.7 123.68Z'/%3E%3C/svg%3E")}.boot-ring:before{content:"";will-change:transform;background:conic-gradient(#fff0 0deg 120deg,#fffffff2 340deg,#fff0 346deg);border-radius:50%;animation:1.15s linear infinite boot-orbit;position:absolute;inset:0}.boot-star{will-change:transform;background:#fff;width:37.86%;height:39%;animation:3.4s cubic-bezier(.45,0,.25,1) infinite boot-twinkle;top:3.5%;left:60.68%;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='306 70 156 156'%3E%3Cpath d='M384 70L400.55 131.45L462 148L400.55 164.55L384 226L367.45 164.55L306 148L367.45 131.45Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='306 70 156 156'%3E%3Cpath d='M384 70L400.55 131.45L462 148L400.55 164.55L384 226L367.45 164.55L306 148L367.45 131.45Z'/%3E%3C/svg%3E")}@keyframes boot-orbit{to{transform:rotate(360deg)}}@keyframes boot-twinkle{0%,62%,to{transform:none}76%{transform:rotate(45deg)scale(1.2)}88%{transform:rotate(90deg)scale(.94)}}@keyframes boot-breathe{0%,to{opacity:.6}50%{opacity:1}}@keyframes boot-in{0%{opacity:0;transform:translateY(6px)}}.boot h1{margin:0;font-weight:500;line-height:1.35;animation:.5s cubic-bezier(.2,.8,.2,1) 50ms backwards boot-in}.boot-wordmark{width:300px;max-width:78vw;height:auto;margin:0 auto;display:block}.boot-tag{color:#ece5d8d6;letter-spacing:.005em;margin-top:14px;font-size:17px;display:block}.boot-more{max-width:460px;margin:0 auto;padding:0 24px 32px;font-size:14px;position:relative}.boot-links{flex-wrap:wrap;justify-content:center;gap:6px;font-size:0;display:flex}.boot-links a{color:#ece5d899;border-radius:999px;padding:4px 12px;font-size:12.5px;text-decoration:none;transition:color .15s,background-color .15s}.boot-links a:hover{color:#ece5d8;background:#ece5d80f}.sr-only{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;margin:-1px;position:absolute;overflow:hidden}@media (width<=480px){.boot-mark-wrap{width:64px;height:64px}.boot-wordmark{width:240px}.boot-tag{font-size:15.5px}}@media (prefers-reduced-motion:reduce){.boot *,.boot :before{animation:none!important}}</style>
+    <noscript><style>.boot-ring:before{display:none}.boot-ring{background:#ece5d8}</style></noscript>
+    <script type="module" crossorigin src="./assets/index-Cr1RLI1m.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-C0FnF6B9.js">
+    <link rel="modulepreload" crossorigin href="./assets/useTranslation-BN8wiJsN.js">
+    <link rel="modulepreload" crossorigin href="./assets/DatabaseContext-DMsyoY_H.js">
+    <link rel="modulepreload" crossorigin href="./assets/src-BMnRjaBn.js">
+    <link rel="modulepreload" crossorigin href="./assets/src-DEvK-lF5.js">
+    <link rel="modulepreload" crossorigin href="./assets/emotion-react-jsx-runtime.browser.esm-CcO0NCyO.js">
+    <link rel="modulepreload" crossorigin href="./assets/createSvgIcon-D2TulwUc.js">
+    <link rel="modulepreload" crossorigin href="./assets/MenuList-CkaXy3_g.js">
+    <link rel="modulepreload" crossorigin href="./assets/RtlProvider-DNmR2GGL.js">
+    <link rel="modulepreload" crossorigin href="./assets/Grow-Co0Xcqs3.js">
+    <link rel="modulepreload" crossorigin href="./assets/src-BtAaJdbt.js">
+    <link rel="modulepreload" crossorigin href="./assets/useBoolState-DjnuX2hg.js">
+    <link rel="modulepreload" crossorigin href="./assets/Groups-wSk1D16c.js">
+    <link rel="modulepreload" crossorigin href="./assets/MenuItem-D4mrTVHz.js">
+    <link rel="modulepreload" crossorigin href="./assets/Settings-CpJ6Ps3i.js">
+    <link rel="modulepreload" crossorigin href="./assets/CardContent-C5HTOXYJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/Chip-DfgOwZJV.js">
+    <link rel="modulepreload" crossorigin href="./assets/CardThemed-CIfvgmjv.js">
+    <link rel="modulepreload" crossorigin href="./assets/ClickAwayListener-CV41NLYw.js">
+    <link rel="modulepreload" crossorigin href="./assets/Grid-CKVhM06-.js">
+    <link rel="modulepreload" crossorigin href="./assets/Link-Cphnajpc.js">
+    <link rel="modulepreload" crossorigin href="./assets/Trans-Ndcdtc8l.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-CgmaJuIP.js">
+    <link rel="modulepreload" crossorigin href="./assets/usePrev-BhYR128e.js">
+    <link rel="modulepreload" crossorigin href="./assets/TextFieldLazy-Btnr4lBe.js">
+    <link rel="modulepreload" crossorigin href="./assets/src-BOLHde91.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDataManagerKeys-BbA4Wcqk.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDatabase-BhjifApW.js">
+    <link rel="modulepreload" crossorigin href="./assets/OpenInNew-wDUWg8fn.js">
+    <link rel="modulepreload" crossorigin href="./assets/ArrowBack-DITtQmM8.js">
+    <link rel="modulepreload" crossorigin href="./assets/src-gxBS2FVU.js">
+    <link rel="stylesheet" crossorigin href="./assets/src-DS9xVylJ.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BLRtOP7l.css">
+  </head>
+  <body class="notranslate">
+    <!--
+      Shown until the app renders (React replaces it): the logo and the name only. What crawlers
+      that don't run JavaScript (most AI crawlers) read is in its noscript too. The guide links keep
+      their `<a href="…-optimizer/">…</a> ·` form: the released build strips beta pages' links by it.
+    -->
+    <div id="root">
+      <main class="boot">
+        <div class="boot-center">
+          <div>
+            <div class="boot-mark-wrap">
+              <div class="boot-mark" role="progressbar" aria-label="Loading Stellar Optimizer">
+                <span class="boot-ring"></span>
+                <span class="boot-star"></span>
+              </div>
+            </div>
+            <h1>
+              <img class="boot-wordmark" src="./wordmark.svg" alt="" width="300" height="36" /><span class="sr-only">Stellar Optimizer: </span>
+              <span class="boot-tag">Genshin Impact artifact &amp; build optimizer</span>
+            </h1>
+          </div>
+        </div>
+        <!-- (what it is and the guides: for crawlers without JavaScript, and visitors without it) -->
+        <noscript>
+          <div class="boot-more">
+            <p>
+              Find the best artifacts, weapons and teams for every character from
+              your own inventory, with full damage calculations. Free, no account,
+              runs in your browser.
+            </p>
+            <p class="boot-links">
+              <a href="danica-optimizer/">Danica best build</a>
+              · <a href="tsaritsa-optimizer/">Tsaritsa best build</a>
+              · <a href="optimizers/">Character optimizers</a>
+              · <a href="faq/">FAQ</a>
+            </p>
+            <p>Stellar Optimizer needs JavaScript to run.</p>
+          </div>
+        </noscript>
+      </main>
+    </div>
+    <script>(() => {
+  try {
+    const q = new URLSearchParams(location.search)
+    if (q.get('notrack') === 'off') localStorage.removeItem('stellar-notrack')
+    else if (q.has('notrack')) localStorage.setItem('stellar-notrack', '1')
+    if (localStorage.getItem('stellar-notrack')) return
+  } catch {}
+  const token = {"gi-beta73.github.io":"ec971696b247424ca782ce28157bc5af","stellaroptimizer.com":"cb9d851f67d541428fdf3ef910d61702"}[location.hostname.replace(/^www./, '')]
+  if (!token) return
+  const s = document.createElement('script')
+  s.type = 'module'
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+  s.dataset.cfBeacon = JSON.stringify({ token })
+  document.head.appendChild(s)
+})()</script>
+  </body>
+</html>
