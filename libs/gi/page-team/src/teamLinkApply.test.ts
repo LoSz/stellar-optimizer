@@ -160,7 +160,7 @@ describe('a team link imported', () => {
     expect(replay.after.total).toBeCloseTo(total)
     // the player's own characters were not touched (the builds carry their own levels)
     expect(database.chars.get('RaidenShogun')?.constellation ?? 0).toBe(0)
-  })
+  }, 30_000) // plays a whole rotation: ~4 s alone, past the 5 s default beside other test files in CI
   it.each([
     false,
     true,

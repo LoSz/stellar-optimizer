@@ -1,0 +1,78 @@
+name: Sync upstream
+
+# Keeps this fork's default branch up to date with the upstream repository's default branch,
+# once a day and on demand (Actions → Sync upstream → Run workflow).
+#   - Uses GitHub's "Sync fork" API: a fast-forward when this fork has no commits of its own on
+#     the branch, otherwise a merge commit.
+#   - If upstream can't be merged cleanly, or the update touches .github/workflows (which the
+#     default token may not push), the run fails and the job summary says what to do. A failed
+#     scheduled run sends the usual GitHub Actions failure email.
+#   - Optional: add a repository secret SYNC_TOKEN (a fine-grained token for this repository
+#     with Contents: read and write and Workflows: read and write) so updates that change
+#     workflow files sync too.
+#   - Pushes made with the default token don't trigger other workflows, so after an update this
+#     re-runs the GitHub Pages deploy of the default branch by hand, if that workflow exists.
+# Only runs in forks: does nothing in the upstream repository itself.
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Merge upstream into ${{ github.event.repository.default_branch }}
+        id: sync
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set +e
+          out=$(gh api -X POST "repos/$GITHUB_REPOSITORY/merge-upstream" -f branch="$BRANCH" 2>&1)
+          code=$?
+          set -e
+          echo "$out"
+          if [ $code -ne 0 ]; then
+            {
+              echo "### Upstream sync of \`$BRANCH\` failed"
+              echo
+              echo '```'
+              echo "$out"
+              echo '```'
+              echo
+              echo "Either upstream conflicts with this fork's own commits on \`$BRANCH\`, or the update"
+              echo "changes workflow files and the token may not push them (add a SYNC_TOKEN secret,"
+              echo "see the top of .github/workflows/sync-upstream.yml)."
+              echo "To fix by hand: \`git fetch upstream && git merge upstream/$BRANCH\`, resolve, push."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          type=$(echo "$out" | jq -r '.merge_type // "none"')
+          echo "merge_type=$type" >> "$GITHUB_OUTPUT"
+          echo "### Upstream sync of \`$BRANCH\`: $type" >> "$GITHUB_STEP_SUMMARY"
+          echo "$out" | jq -r '.message // empty' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Redeploy GitHub Pages
+        if: steps.sync.outputs.merge_type != 'none'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml" >/dev/null 2>&1; then
+            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+            echo "Started the GitHub Pages deploy of \`$BRANCH\`." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No pages.yml workflow, nothing to redeploy."
+          fi
