@@ -60,6 +60,9 @@
       "@genshin-optimizer/engine/energy": [
         "./engine/packages/energy/src/index.ts"
       ],
+      "@genshin-optimizer/engine/optimizers/account": [
+        "./engine/packages/optimizers/account/src/index.ts"
+      ],
       "@genshin-optimizer/engine/optimizers/kqm": [
         "./engine/packages/optimizers/kqm/src/index.ts"
       ],
@@ -122,6 +125,9 @@
         "./libs/gi/page-settings/src/index.tsx"
       ],
       "@genshin-optimizer/gi/page-team": ["./libs/gi/page-team/src/index.tsx"],
+      "@genshin-optimizer/gi/page-team/account": [
+        "./libs/gi/page-team/src/AccountOptimizer/index.tsx"
+      ],
       "@genshin-optimizer/gi/page-team/import": [
         "./libs/gi/page-team/src/TeamLinkImport.tsx"
       ],

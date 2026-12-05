@@ -41,6 +41,9 @@
       "@genshin-optimizer/engine/formulas": [
         "./packages/formulas/src/index.ts"
       ],
+      "@genshin-optimizer/engine/optimizers/account": [
+        "./packages/optimizers/account/src/index.ts"
+      ],
       "@genshin-optimizer/engine/optimizers/kqm": [
         "./packages/optimizers/kqm/src/index.ts"
       ],

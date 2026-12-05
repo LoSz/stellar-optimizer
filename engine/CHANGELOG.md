@@ -3,6 +3,7 @@
 Newest first. One line per change: `- <local time with offset> · <commit> · <scope>: <summary>`.
 See AGENTS.md for the rules.
 
+- 2026-12-05 04:42 +05:30 · 96888486 · optimizers/account: new package for the one-click account optimizer: parseTierlist reads a team or character tierlist as text (tiers, `/` alternatives per slot, `>` rotation lines; names matched by resolveCharacterName from keys, unique key words and nicknames), planAccount ranks the teams the account can field (tier, substitutes, a rotation to play, levels and constellations; a character tierlist uses the built-in rotations' teams) and bestLineup picks the most disjoint teams with the highest score; allowed deps data/consts and sim (the rotation templates); accountPlan.test.ts
 - 2026-12-05 04:40 +05:30 · e475c5ff · model/db: a member's Team optimize rotation saves as a multi-target on its loadout (saveRotationConfig: optionally its optimization target, its build's set bonuses and main stats as set and main stat filters, and the tab's artifact levels), and a loadout's multi-targets and Optimize settings copy and load as a config file (exportOptConfigFile, parseOptConfigFile, importOptConfigFile); rotationConfig.test.ts
 - 2026-12-05 05:11 +05:30 · 505cdbc8 · optimizers/kqm: sensitivityClient's @ts-expect-error back on the import.meta line, which formatting had moved down a line
 - 2026-12-05 05:00 +05:30 · f2affc6b · common/database: appStorage.ts and kqm's sensitivityClient.ts formatted as biome wants (CI's format check)

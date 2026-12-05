@@ -35,6 +35,7 @@ import {
   teamLinkFromText,
 } from '@genshin-optimizer/gi/ui'
 import AddIcon from '@mui/icons-material/Add'
+import AutoFixHighRoundedIcon from '@mui/icons-material/AutoFixHighRounded'
 import CallSplitRoundedIcon from '@mui/icons-material/CallSplitRounded'
 import GroupsIcon from '@mui/icons-material/Groups'
 import SearchIcon from '@mui/icons-material/Search'
@@ -215,6 +216,14 @@ export default function PageTeams() {
         count={totalTeamNum}
         actions={
           <>
+            <Button
+              variant="outlined"
+              color="inherit"
+              startIcon={<AutoFixHighRoundedIcon />}
+              onClick={() => navigate('/teams/account')}
+            >
+              {t('page_teams:header.account', 'Account optimizer')}
+            </Button>
             <Button
               variant="outlined"
               color="inherit"
