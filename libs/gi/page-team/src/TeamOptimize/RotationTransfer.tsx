@@ -15,6 +15,7 @@ import { CharacterName } from '@genshin-optimizer/gi/ui'
 import CloseIcon from '@mui/icons-material/Close'
 import FileDownloadIcon from '@mui/icons-material/FileDownload'
 import FileUploadIcon from '@mui/icons-material/FileUpload'
+import SaveAltIcon from '@mui/icons-material/SaveAlt'
 import {
   Alert,
   alpha,
@@ -29,6 +30,7 @@ import {
 import { useEffect, useId, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MemberAvatar } from './MemberAvatar'
+import { SaveRotationConfigModal } from './SaveRotationConfig'
 import { focusSx, quickSx, tokens, type } from './ui'
 
 /**
@@ -63,6 +65,7 @@ export function RotationTransfer({
   hasWrittenRotation,
   disabled,
   importOnly,
+  teamName = '',
 }: {
   members: TeamOptMember[]
   teamOpt: TeamOpt
@@ -71,6 +74,8 @@ export function RotationTransfer({
   disabled?: boolean
   /** Only the import, as a quiet text link (the empty rotation's start screen) */
   importOnly?: boolean
+  /** Names the rotation saved as a multi-target */
+  teamName?: string
 }) {
   const { t } = useTranslation('page_team')
   const keys = members.map((m) => m.characterKey)
@@ -83,6 +88,7 @@ export function RotationTransfer({
     return () => clearTimeout(timer)
   }, [note])
   const [show, onShow, onHide] = useBoolState()
+  const [showSave, onShowSave, onHideSave] = useBoolState()
 
   // (the attacks as they were when copying failed: gone once they change, or the tab does)
   const [downloadFallback, setDownloadFallback] = useState<string>()
@@ -197,7 +203,39 @@ export function RotationTransfer({
         >
           {t('teamOpt.transfer.importAttacks', 'Import attacks')}
         </Button>
+        <Box
+          aria-hidden
+          sx={{ width: '1px', height: 16, bgcolor: tokens.hairlineStrong }}
+        />
+        <Tooltip
+          title={t(
+            'teamOpt.saveConfig.tip',
+            "Save each member's rotation and build as its Optimize tab's multi-target and settings"
+          )}
+        >
+          <span style={{ display: 'inline-flex' }}>
+            <Button
+              size="small"
+              variant="text"
+              color="inherit"
+              startIcon={<SaveAltIcon />}
+              onClick={onShowSave}
+              disabled={disabled || !hasAttacks}
+              sx={transferBtnSx}
+            >
+              {t('teamOpt.saveConfig.button', 'Save as configs')}
+            </Button>
+          </span>
+        </Tooltip>
       </Box>
+      {showSave && (
+        <SaveRotationConfigModal
+          members={members}
+          teamOpt={teamOpt}
+          teamName={teamName}
+          onClose={onHideSave}
+        />
+      )}
       {downloadFallback && (
         <Alert
           severity="info"

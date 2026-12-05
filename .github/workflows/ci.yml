@@ -7,9 +7,11 @@ on:
   push:
     branches:
       - master
+      - main
   pull_request:
     branches:
       - master
+      - main
 
 jobs:
   lint:
@@ -29,7 +31,7 @@ jobs:
           yarn run nx run-many -t lint --args=""
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
       - name: Get Cache Key
@@ -53,9 +55,11 @@ jobs:
       - name: Yarn Install
         run: |
           yarn install --immutable
+      # One project at a time: each vitest run already uses every core, and several at once on a
+      # 4-core runner push heavy tests past vitest's 5 s timeout
       - name: Run Tests
         run: |
-          yarn run nx run-many --target=test
+          yarn run nx run-many --target=test --parallel=1
   format:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -64,10 +68,12 @@ jobs:
         with:
           ref: ${{ github.sha }} # Force checking of the whole repo when running on pushes to master
           fetch-depth: 0
-      - name: Fetch master
+      - name: Fetch the base branch
         if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE: ${{ github.base_ref }}
         run: |
-          git fetch --no-tags --no-recurse-submodules --filter=blob:none origin +master:refs/heads/master
+          git fetch --no-tags --no-recurse-submodules --filter=blob:none origin "+$BASE:refs/heads/$BASE"
       - uses: actions/setup-node@v6
         with:
           node-version-file: '.nvmrc'
