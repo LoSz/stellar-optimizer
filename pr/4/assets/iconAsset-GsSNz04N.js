@@ -1,0 +1,1 @@
+import{y as e}from"./SheetUtil-DnuNLuGd.js";function t(t,n){return e(t,`icon`,n)||``}export{t};
