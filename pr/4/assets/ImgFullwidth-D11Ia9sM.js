@@ -1,1 +1,0 @@
-import{A as e,j as t}from"./CardThemed-CixpZkXC.js";e();var n=t(`img`)({width:`100%`,height:`auto`});export{n as t};
